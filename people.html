@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who's who in the Bible | Learn the Bible</title>
+<meta name="description" content="People of the Old and New Testaments, with who they were and where to read about them.">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body data-root="./">
+<main id="main"><h1>Who's who</h1><p class="lead">The main people in the stories. Learn them faster with the <a href="cards.html?d=who">flashcards</a>.</p><div class="row"><label for="find">Search</label><input type="search" id="find" autocomplete="off"></div><p id="none" hidden>Nobody matches that. Try a shorter word.</p><div id="app"></div></main>
+<noscript><p style="padding:1rem">This site needs JavaScript to show the stories, map and quizzes.</p></noscript>
+<script src="./assets/js/stories-ot.js"></script>
+<script src="./assets/js/stories-nt.js"></script>
+<script src="./assets/js/verses.js"></script>
+<script src="./assets/js/people.js"></script>
+<script src="./assets/js/places.js"></script>
+<script src="./assets/js/books.js"></script>
+<script src="./assets/js/faith.js"></script>
+<script src="./assets/js/glass.js"></script>
+<script src="./assets/js/calendar.js"></script>
+<script src="./assets/js/ui.js"></script>
+<script src="./assets/js/quiz.js"></script>
+<script>(function(){const {$,$$,el}=UI;for(const [k,t] of [["ot","Old Testament"],["nt","New Testament"]])$("#app").append(el(`<section><h2>${t}</h2><ul class="who">${PEOPLE.filter(p=>p[1]===k).map(p=>`<li data-x="${UI.esc((p[0]+" "+p[2]).toLowerCase())}"><b>${p[0]}</b><p>${p[2]}. <a href="story.html?s=${p[3]}">${UI.story(p[3]).t}</a></p></li>`).join("")}</ul></section>`));
+$("#find").oninput=e=>{const q=e.target.value.trim().toLowerCase();let any=0;$$("section").forEach(s=>{let n=0;$$("li",s).forEach(l=>{l.hidden=!l.dataset.x.includes(q);n+=!l.hidden;});s.hidden=!n;any+=n;});$("#none").hidden=!!any;};})();</script>
+</body>
+</html>

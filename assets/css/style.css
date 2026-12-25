@@ -1,0 +1,201 @@
+/* Learn the Bible. Scripture is always set in the serif (Alegreya); the site's own words are in the sans. */
+@font-face{font-family:"Grenze Gotisch";src:url(../fonts/grenze-gotisch-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Grenze Gotisch";src:url(../fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../fonts/alegreya-sans-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../fonts/alegreya-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../fonts/alegreya-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../fonts/alegreya-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{--stone:#eceff4;--wall:#fff;--ink:#1a2145;--soft:#525b7c;--line:#cbd2e0;--blue:#2047a0;--ruby:#a51b2a;--gold:#f0b429;--green:#1d6f45;
+  --okbg:#dff1e6;--nobg:#f9e1e3;--night:#10183a;--lead:#0c1024;--sel:#e3eafa;--sea:#c9dcf0;--land:#f4f1e6;color-scheme:light}
+[data-theme=dark]{--stone:#141b3c;--wall:#1c2550;--ink:#eef1fa;--soft:#b3bcdc;--line:#37427a;--blue:#9dbbff;--ruby:#ff9aa4;--green:#83dba8;
+  --okbg:#17402f;--nobg:#4d1f30;--night:#0c1230;--sel:#27336b;--sea:#18305e;--land:#37406b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 1.15rem/1.55 "Alegreya Sans",system-ui,sans-serif}
+h1,h2{font-family:"Grenze Gotisch","Alegreya",serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,4.2rem)}
+h1+.quiz,.quiz:first-child{margin-top:1rem}
+h2{font-size:clamp(2rem,4.5vw,2.6rem);margin:0 0 .6rem}
+h3,h4{font-size:1.25rem;line-height:1.3;margin:0 0 .3rem;font-weight:700}
+h4{font-size:1.1rem;margin-top:1rem}
+p{margin:0 0 .9rem}
+a{color:var(--blue);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:3px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+main{max-width:70rem;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+.prose{max-width:42rem}
+.prose>h2{margin-top:2.8rem}.prose>h3{margin-top:1.6rem}
+.prose li{margin-bottom:.35rem}
+.lead{font-size:1.3rem;line-height:1.5;color:var(--soft);max-width:42rem}
+.soft{color:var(--soft)}
+.scr{font-family:Alegreya,Georgia,serif;font-size:1.06em;line-height:1.6;quotes:none}
+section{margin-top:3.2rem}
+main>section:first-child{margin-top:0}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--night);color:#eef1fa;border-bottom:3px solid var(--lead)}
+.top-in{max-width:76rem;margin:0 auto;padding:.45rem 1.2rem;display:flex;align-items:center;gap:.3rem 1.1rem}
+.top a{color:#dfe6fb;text-decoration:none}
+.brand{display:flex;align-items:center;gap:.55rem;font:500 1.55rem/1 "Grenze Gotisch",serif;margin-right:.4rem;white-space:nowrap}
+.brand svg{height:1.9rem}
+.top nav{display:flex;flex-wrap:wrap;gap:0 .2rem}
+.top nav a{padding:.4rem .6rem;border-bottom:3px solid transparent}
+.top nav a:hover{border-color:#5872c4}
+.top nav a[aria-current]{border-color:var(--gold);color:#fff}
+.tools{margin-left:auto;display:flex;gap:.3rem}
+.tools button,.menu{min-width:2.5rem;height:2.5rem;background:none;color:#dfe6fb;border:1px solid #47558f;border-radius:4px;font:inherit;font-size:1rem;cursor:pointer}
+.menu{display:none;padding:0 .8rem}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:.6rem;background:var(--gold);color:var(--lead)!important;padding:.3rem .8rem;z-index:30}
+@media(max-width:64rem){.menu{display:block;order:2;margin-left:auto}.tools{order:1;margin-left:auto}.menu{margin-left:0}.top-in{flex-wrap:wrap}.top nav{display:none;order:3;width:100%;padding-bottom:.4rem}.top.open nav{display:flex}.top nav a{padding:.65rem .7rem}}
+@media(max-width:26rem){.tools [data-s]{display:none}}
+.foot{background:var(--night);color:#b9c3e6;font-size:1rem}.foot div{max-width:70rem;margin:auto;padding:1.6rem 1.2rem}.foot p{max-width:44rem;margin:.3rem 0}.foot a{color:#dfe6fb}
+
+/* buttons, fields */
+.btn{display:inline-block;background:var(--blue);color:var(--wall);border:2px solid var(--blue);border-radius:4px;font:700 1.1rem/1.2 "Alegreya Sans",sans-serif;padding:.65rem 1.15rem;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn.quiet{background:none;color:var(--blue)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--lead)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}
+input[type=search],select{font:inherit;color:inherit;background:var(--wall);border:1px solid var(--soft);border-radius:4px;padding:.5rem .7rem;max-width:100%}
+.pick{max-width:100%;min-width:0}.pick select{width:100%}
+input[type=search]{width:min(26rem,100%)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.chips button,.chips label{font:inherit;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:4px;padding:.35rem .75rem;cursor:pointer;min-height:2.5rem;display:inline-flex;align-items:center;gap:.5rem}
+.chips [aria-pressed=true],.chips label:has(:checked){background:var(--sel);border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.chips input{accent-color:var(--blue);width:1.1rem;height:1.1rem}
+
+/* glass */
+.glass{display:block;width:100%;aspect-ratio:1;background:var(--lead);border:3px solid var(--lead)}
+.dim .glass{filter:saturate(.35) brightness(.72)}
+
+/* home */
+.nave{background:var(--night);color:#eef1fa}
+.nave-in{max-width:70rem;margin:0 auto;padding:2.5rem 1.2rem 3rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,31rem);gap:3rem}
+.nave-text{position:sticky;top:6rem;align-self:start}
+.nave h1{font-size:clamp(3.4rem,8.5vw,6rem);line-height:.92}
+.nave p{color:#c8d1ee;max-width:30rem}
+.nave .lead{color:#e6ebfa;margin-top:1.2rem}
+.nave a:not(.btn){color:#dfe6fb}
+.count{font-size:1.1rem}
+.cap{min-height:5.4rem;border-left:5px solid var(--gold);padding:.1rem 0 .1rem 1rem;margin-top:1.6rem;max-width:30rem}
+.cap b{display:block;font:500 1.75rem/1.1 "Grenze Gotisch",serif;color:#fff}
+.window{width:100%;height:auto;display:block}
+.window a{cursor:pointer}
+.window .shade{fill:#0a1033;opacity:.63;transition:opacity .25s}
+.window .on .shade{opacity:0}
+.window a:hover .shade,.window a:focus .shade{opacity:.08}
+.window a:focus{outline:none}
+.window .ring{fill:none;stroke:none}
+.window a:focus-visible .ring{stroke:#fff;stroke-width:3}
+.window .nextring{fill:none;stroke:var(--gold);stroke-width:3.5;pointer-events:none}
+#m{scroll-margin-top:76px}
+@media(prefers-reduced-motion:no-preference){.window.dawn .shade{animation:dawn 1.5s calc(var(--i)*22ms) both ease-out}@keyframes dawn{0%{opacity:.86}35%{opacity:0}100%{}}}
+@media(max-width:56rem){.nave-in{grid-template-columns:1fr;gap:1.6rem;padding-top:1.8rem}.nave-text{position:static}.cap{min-height:0;margin-top:1rem}.nave-in{padding-bottom:2rem}}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.4rem 2.5rem;border-left:12px solid var(--day,var(--green));padding:.3rem 0 .3rem 1.4rem}
+.today p{margin:0}.today h3{margin-bottom:.1rem}
+.doors{list-style:none;margin:1rem 0 0;padding:0;columns:2;column-gap:3rem}
+.doors li{break-inside:avoid;padding:.75rem 0;border-top:1px solid var(--line)}
+.doors a{font-weight:700;font-size:1.25rem}.doors p{margin:.1rem 0 0;color:var(--soft)}
+@media(max-width:44rem){.doors{columns:1}}
+
+/* lists of panes */
+.panes{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:1.4rem 1.1rem;list-style:none;margin:1rem 0 0;padding:0}
+.panes a{display:block;color:inherit;text-decoration:none}
+.panes a:hover .glass{filter:none}
+.panes a:hover b{text-decoration:underline}
+.panes b{display:block;margin-top:.45rem;line-height:1.25}
+.panes span{color:var(--soft);font-size:1rem;display:block;line-height:1.35}
+@media(max-width:30rem){.panes{grid-template-columns:1fr 1fr}}
+.era{margin-top:2.6rem}.era>p{color:var(--soft);margin:0}
+
+/* story */
+.s-head{background:var(--night);color:#eef1fa}
+.s-head>div{max-width:70rem;margin:auto;padding:2.2rem 1.2rem;display:grid;grid-template-columns:15rem 1fr;gap:2.2rem;align-items:center}
+.s-head p{color:#c8d1ee;margin:.7rem 0 0}.s-head a{color:#dfe6fb}
+.s-head .glass{border-width:5px}
+@media(max-width:40rem){.s-head>div{grid-template-columns:1fr;gap:1.2rem}.s-head .glass{max-width:13rem}}
+.s-body{display:grid;grid-template-columns:minmax(0,42rem) minmax(0,1fr);gap:3.5rem}
+@media(max-width:62rem){.s-body{grid-template-columns:minmax(0,1fr);gap:0}}
+.scenes{list-style:none;margin:0;padding:0;counter-reset:s}
+.scenes li{counter-increment:s;padding:0 0 1.3rem 3.1rem;position:relative}
+.scenes li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:2.1rem;height:2.1rem;display:grid;place-items:center;background:var(--blue);color:var(--wall);font-weight:700;clip-path:polygon(50% 0,100% 28%,100% 100%,0 100%,0 28%);padding-top:.35rem}
+.scenes li:not(:last-child)::after{content:"";position:absolute;left:1rem;top:2.3rem;bottom:.2rem;border-left:2px solid var(--line)}
+.scenes p{margin:0;font-size:1.2rem}
+.verse{margin:2.2rem 0;padding:0 0 0 1.3rem;border-left:6px solid var(--gold);max-width:42rem}
+.verse p{font-size:1.55rem;line-height:1.4;margin:0 0 .4rem}
+.verse cite{font-style:normal;color:var(--soft)}
+.conn{background:var(--sel);padding:1.3rem 1.5rem;margin:2rem 0;border-radius:4px}
+.conn p{margin:0}
+.side h3{margin-top:1.6rem}.side h3:first-child{margin-top:0}
+.side ul{list-style:none;padding:0;margin:0}.side li{margin-bottom:.6rem;line-height:1.35}
+.side li span{color:var(--soft);display:block;font-size:1.02rem}
+details{border-top:1px solid var(--line);padding:.2rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:.7rem 0;font-weight:700;font-size:1.15rem}
+.bt{max-width:42rem}.bt p{font-size:1.2rem}.bt sup{font:700 .68em "Alegreya Sans",sans-serif;color:var(--ruby);margin-right:.2em}
+.pn{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+
+/* quiz */
+.quiz{background:var(--wall);border:1px solid var(--line);border-radius:4px;padding:1.4rem 1.5rem 1.6rem;max-width:46rem}
+.q-n{color:var(--soft);margin:0 0 .3rem}.q-t{font-size:1.35rem;margin-bottom:1rem}
+.q-t .scr{display:block;font-weight:400;font-size:1.3rem;margin-top:.7rem;padding-left:1rem;border-left:5px solid var(--gold)}
+.q-o{display:grid;gap:.5rem}
+.q-o button:not(.btn){font:inherit;text-align:left;color:var(--ink);background:var(--stone);border:1px solid var(--soft);border-radius:4px;padding:.7rem .95rem;cursor:pointer;line-height:1.35}
+.q-o button:not(.btn):hover:enabled{background:var(--sel);border-color:var(--blue)}
+.q-o button.ok{background:var(--okbg)!important;border-color:var(--green)!important;box-shadow:inset 6px 0 0 var(--green)}
+.q-o button.no{background:var(--nobg)!important;border-color:var(--ruby)!important;box-shadow:inset 6px 0 0 var(--ruby)}
+.ord button:not(.btn){display:flex;gap:.8rem;align-items:center}.ord .btn{justify-self:start;margin-top:.4rem}
+.num{flex:none;width:2rem;height:2rem;border:2px solid var(--soft);border-radius:50%;display:grid;place-items:center;font-weight:700}
+.ord [aria-pressed=true] .num{background:var(--blue);border-color:var(--blue);color:var(--wall)}
+.hint{margin:0;color:var(--soft)}
+.q-f{margin-top:1rem}.q-f p{margin:0 0 .5rem}.q-f.ok b{color:var(--green)}.q-f.no b{color:var(--ruby)}
+.q-done h3{font:500 2rem/1.1 "Grenze Gotisch",serif}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.bar{height:.7rem;background:var(--line);min-width:6rem;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+
+/* map */
+.mapbox{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:1.6rem;align-items:start}
+@media(max-width:60rem){.mapbox{grid-template-columns:1fr}}
+.map{width:100%;height:auto;max-height:82vh;display:block;background:var(--sea);border:3px solid var(--lead);touch-action:manipulation}
+.map .land{fill:var(--land);stroke:var(--soft);stroke-width:.8}.map .water{fill:var(--sea);stroke:var(--soft);stroke-width:.6}.map .riv{fill:none;stroke:#5b8fc7;stroke-width:1.6}
+.map text{font-family:"Alegreya Sans",sans-serif;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.map .pt{cursor:pointer}.map .pt .dot{fill:var(--ruby);stroke:var(--wall);stroke-width:1.5}.map .pt .hit{fill:transparent}
+.map .pt.sel .dot{fill:var(--gold);stroke:var(--lead);stroke-width:2.5}.map .pt.right .dot{fill:var(--green)}
+.map .pt:focus{outline:none}.map .pt:focus-visible .dot{stroke:var(--blue);stroke-width:4}
+.map .path{fill:none;stroke:var(--blue);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){.map .path{animation:go 2.6s ease-in-out}@keyframes go{from{stroke-dashoffset:1}}}
+.mapinfo{min-height:12rem}
+
+/* people, cards */
+.who{list-style:none;margin:1rem 0;padding:0;columns:2;column-gap:3rem}.who li{break-inside:avoid;padding:.6rem 0;border-top:1px solid var(--line)}.who p{margin:0;color:var(--soft)}
+@media(max-width:44rem){.who{columns:1}}
+.card{display:grid;place-items:center;text-align:center;width:100%;max-width:38rem;min-height:15rem;padding:2rem;background:var(--wall);color:var(--ink);border:1px solid var(--soft);border-top:10px solid var(--blue);border-radius:4px;font:inherit;font-size:1.5rem;line-height:1.35;cursor:pointer}
+.card.back{border-top-color:var(--gold)}
+.card small{display:block;font-size:1.05rem;color:var(--soft);margin-top:.8rem}
+
+/* faith pages */
+.steps{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.8rem;align-items:start}
+@media(max-width:50rem){.steps{grid-template-columns:1fr}.steps .list{max-height:15rem;overflow:auto}}
+.list{list-style:none;margin:0;padding:0}
+.list h4{margin:.9rem 0 .2rem;color:var(--soft)}
+.list button{display:block;width:100%;text-align:left;font:inherit;line-height:1.3;color:inherit;background:none;border:0;border-left:4px solid var(--line);padding:.45rem .8rem;cursor:pointer}
+.list button:hover{background:var(--sel)}.list [aria-current]{border-color:var(--gold);background:var(--sel);font-weight:700}
+.panel{background:var(--wall);border:1px solid var(--line);border-radius:4px;padding:1.4rem 1.6rem;min-height:15rem}
+.panel h3{font:500 1.9rem/1.1 "Grenze Gotisch",serif;margin-bottom:.6rem}
+.say{border-left:6px solid var(--gold);padding-left:1rem;font-family:Alegreya,serif;font-size:1.25rem}
+.lines{list-style:none;padding:0;margin:0 0 1rem;font:400 1.35rem/1.65 Alegreya,serif}
+.lines button{font:inherit;color:inherit;background:var(--line);border:0;border-radius:3px;min-width:12rem;padding:0 .5rem;cursor:pointer;text-align:left}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.4rem 3rem}
+dl{margin:1rem 0}dt{font-weight:700;margin-top:.7rem}dd{margin:0;color:var(--soft)}
+.beads{width:100%;max-width:25rem;height:auto;display:block;margin:auto}
+.beads circle{fill:var(--blue);stroke:var(--lead);stroke-width:1.5;cursor:pointer}.beads .big{fill:var(--gold)}.beads .done{opacity:.35}.beads .now{stroke:var(--ruby);stroke-width:5}
+.wheel{width:100%;max-width:27rem;height:auto;display:block}
+.wheel text{font:700 13px "Alegreya Sans",sans-serif}
+.sw{display:inline-block;width:1.1em;height:1.1em;border:2px solid var(--lead);vertical-align:-.15em;margin-right:.45em}
+@media print{.top,.foot,.quiz,.btn{display:none}body{background:#fff;color:#000}}

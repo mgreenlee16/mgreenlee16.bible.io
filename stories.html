@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible stories | Learn the Bible</title>
+<meta name="description" content="88 Bible stories in order, from the Creation to the New Jerusalem.">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body data-root="./">
+<main id="main"><h1>Bible stories</h1><p class="lead">All 88, in the order of the Bible's own history. A pane is bright once you have answered its questions.</p>
+<div class="row"><label for="find">Search by title, person or word</label><input type="search" id="find" autocomplete="off"></div>
+<p id="none" hidden>No story matches that. Try a person's name, such as Ruth or Peter, or one word, such as bread.</p><div id="eras"></div></main>
+<noscript><p style="padding:1rem">This site needs JavaScript to show the stories, map and quizzes.</p></noscript>
+<script src="./assets/js/stories-ot.js"></script>
+<script src="./assets/js/stories-nt.js"></script>
+<script src="./assets/js/verses.js"></script>
+<script src="./assets/js/people.js"></script>
+<script src="./assets/js/places.js"></script>
+<script src="./assets/js/books.js"></script>
+<script src="./assets/js/faith.js"></script>
+<script src="./assets/js/glass.js"></script>
+<script src="./assets/js/calendar.js"></script>
+<script src="./assets/js/ui.js"></script>
+<script src="./assets/js/quiz.js"></script>
+<script>(function(){const {$,$$,el,ROOT}=UI,lit=UI.lit(),box=$("#eras");
+for(const [k,[n,side,d]] of Object.entries(ERAS)){if(k==="beginnings"||k==="infancy")box.append(el(`<h2 style="margin-top:2.5rem">${side==="ot"?"The Old Testament":"The New Testament"}</h2>`));
+const s=STORIES.filter(x=>x.e===k);box.append(el(`<section class="era"><h3>${n}</h3><p>${d}</p><ul class="panes">${s.map(x=>`<li data-x="${UI.esc([x.t,x.ppl.join(" "),x.clue,x.b.flat().join(" "),x.p.map(UI.refText).join(" ")].join(" ").toLowerCase())}"><a href="story.html?s=${x.id}" class="${lit.includes(x.id)?"":"dim"}">${GLASS.svg(x.id)}<b>${x.t}</b><span>${UI.refText(x.p[0])}</span></a></li>`).join("")}</ul></section>`));}
+$("#find").oninput=e=>{const q=e.target.value.trim().toLowerCase().split(/\s+/);let any=false;$$(".era").forEach(s=>{let n=0;$$("li",s).forEach(l=>{const ok=q.every(w=>l.dataset.x.includes(w));l.hidden=!ok;if(ok)n++;});s.hidden=!n;if(n)any=true;});$("#none").hidden=any;$$("#eras>h2").forEach(h=>h.hidden=!any||q[0]!=="");};
+})();</script>
+</body>
+</html>

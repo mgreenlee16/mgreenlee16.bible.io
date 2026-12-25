@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this site | Learn the Bible</title>
+<meta name="description" content="Sources, translations and saved progress for Learn the Bible.">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body data-root="./">
+<main id="main" class="prose"><h1>About this site</h1>
+<h2>The Bible text</h2>
+<p>You can read in two public-domain Catholic translations and switch between them anywhere Scripture appears.</p>
+<ul><li><b>Douay-Rheims, Challoner revision.</b> The traditional English Catholic Bible, translated from the Latin Vulgate. Its English is old-fashioned, and some names look different: Noe is Noah, Elias is Elijah, Isaias is Isaiah.</li>
+<li><b>Catholic Public Domain Version.</b> Also translated from the Vulgate, in plainer English. It was made by one lay translator and has no official Church approval, so use it as a reading aid.</li></ul>
+<p>Mass in the United States uses the New American Bible, which is under copyright and cannot be copied here. Every story links to it on the <a href="https://bible.usccb.org/bible">US bishops' website</a>.</p>
+<p>Both translations here number the Psalms the Greek and Latin way, so “The Lord is my shepherd” is Psalm 22. Most modern Bibles call it Psalm 23.</p>
+<h2>The retellings and lessons</h2>
+<p>The retellings are short summaries, not Scripture. Read the real passage too: it is under every story. Words set <span class="scr">in this typeface</span> are Scripture or traditional prayers. Words in “quotation marks” from the Bible usually follow the Douay-Rheims.</p>
+<p>The lessons on the faith follow the <i>Catechism of the Catholic Church</i>, and the numbers in brackets are its paragraphs, so you can check them. They were written with the help of AI and have not been reviewed by a priest. If something here seems to differ from the Catechism, trust the Catechism, and ask at your parish.</p>
+<p>Dates for the early Old Testament are rough estimates, and scholars disagree about them.</p>
+<h2>Your progress</h2>
+<p>Lit panes, scores and flashcards are saved only in this browser, on this device. Nothing is sent anywhere.</p>
+<div class="row"><button class="btn quiet" id="reset">Erase my progress</button><span id="msg" role="status"></span></div>
+<h2>Credits</h2>
+<p>Bible texts from the <a href="https://github.com/scrollmapper/bible_databases">scrollmapper Bible databases</a>. Map shapes from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Typefaces: Grenze Gotisch, Alegreya and Alegreya Sans, under the SIL Open Font License. The stained glass was drawn in code for this site.</p></main>
+<noscript><p style="padding:1rem">This site needs JavaScript to show the stories, map and quizzes.</p></noscript>
+<script src="./assets/js/stories-ot.js"></script>
+<script src="./assets/js/stories-nt.js"></script>
+<script src="./assets/js/verses.js"></script>
+<script src="./assets/js/people.js"></script>
+<script src="./assets/js/places.js"></script>
+<script src="./assets/js/books.js"></script>
+<script src="./assets/js/faith.js"></script>
+<script src="./assets/js/glass.js"></script>
+<script src="./assets/js/calendar.js"></script>
+<script src="./assets/js/ui.js"></script>
+<script src="./assets/js/quiz.js"></script>
+<script>(function(){const b=document.getElementById("reset"),m=document.getElementById("msg");let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent="Yes, erase everything";m.textContent="This cannot be undone.";return;}UI.store.clear();sure=false;b.textContent="Erase my progress";m.textContent="Your progress has been erased.";};})();</script>
+</body>
+</html>

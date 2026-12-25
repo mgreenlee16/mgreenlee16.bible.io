@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn the Bible</title>
+<meta name="description" content="Learn the stories of the Old and New Testaments and the Catholic faith with short retellings, quizzes, a map, flashcards and the full Bible text.">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body data-root="./">
+<main id="main" style="max-width:none;padding:0">
+  <div class="nave"><div class="nave-in">
+    <div class="nave-text">
+      <h1>Learn the Bible</h1>
+      <p class="lead">Every pane in this window is something to learn: 44 Old Testament stories on the left, 44 from the New Testament on the right, and the Catholic faith in the rose above.</p>
+      <p>Read one, answer its questions, and the pane lights up. Like many medieval windows, it reads from the bottom up.</p>
+      <div class="row"><a class="btn gold" id="go" href="story.html?s=creation">Start with the Creation</a></div>
+      <p class="count" id="count"></p>
+      <div class="cap" id="cap" aria-hidden="true"></div>
+    </div>
+    <div id="window"></div>
+  </div></div>
+  <div style="max-width:70rem;margin:auto;padding:0 1.2rem 4rem">
+    <section><h2>Today in the Church</h2><div class="today" id="today"></div></section>
+    <section><h2>Other ways to learn</h2><ul class="doors">
+      <li><a href="practice.html">Practice</a><p>Mixed questions on any topics you pick. The ones you miss come back until you know them.</p></li>
+      <li><a href="stories.html">All the stories</a><p>The same 88 stories in a plain list, with search.</p></li>
+      <li><a href="map.html">Map of the Bible</a><p>Where it all happened, the journeys of Abraham, Moses and Paul, and a find-the-place game.</p></li>
+      <li><a href="faith/rosary.html">Pray the Rosary</a><p>Bead by bead, with today's mysteries.</p></li>
+      <li><a href="bible.html">Read the Bible</a><p>All 73 books of the Catholic Bible, in two translations.</p></li>
+      <li><a href="people.html">Who's who</a><p>87 people, from Adam to Lydia, with their stories.</p></li>
+      <li><a href="cards.html">Flashcards</a><p>People, books, verses, saints, commandments and Catholic words.</p></li>
+      <li><a href="faith/prayers.html">Learn a prayer by heart</a><p>Hide the lines one at a time and say them from memory.</p></li>
+    </ul></section>
+  </div>
+</main>
+<noscript><p style="padding:1rem">This site needs JavaScript to show the stories, map and quizzes.</p></noscript>
+<script src="./assets/js/stories-ot.js"></script>
+<script src="./assets/js/stories-nt.js"></script>
+<script src="./assets/js/verses.js"></script>
+<script src="./assets/js/people.js"></script>
+<script src="./assets/js/places.js"></script>
+<script src="./assets/js/books.js"></script>
+<script src="./assets/js/faith.js"></script>
+<script src="./assets/js/glass.js"></script>
+<script src="./assets/js/calendar.js"></script>
+<script src="./assets/js/ui.js"></script>
+<script src="./assets/js/quiz.js"></script>
+<script src="./assets/js/home.js"></script>
+</body>
+</html>
